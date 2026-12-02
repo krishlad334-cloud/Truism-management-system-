@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { BackButton } from '../BackButton';
 import { BrandLogo } from '../BrandLogo';
 
 export function AuthSplitShell({
@@ -72,13 +73,10 @@ export function AuthSplitShell({
 
       {/* Right Full-Height Centered Form Panel */}
       <div className="lg:col-span-7 bg-[#FAF9F6] p-6 sm:p-12 xl:p-16 flex flex-col justify-center">
-        <div className="w-full max-w-xl mx-auto space-y-6">
-          <Link
-            to="/"
-            className="inline-flex items-center text-xs font-bold text-teal-700 hover:underline"
-          >
-            ← Back to Home
-          </Link>
+        <div className="w-full max-w-xl mx-auto space-y-5">
+          <div>
+            <BackButton to="/" label="Back to Home" />
+          </div>
           <div className="rounded-3xl bg-white border border-slate-200/90 p-7 sm:p-9 shadow-xl shadow-slate-900/5 animate-scale-in">
             {children}
           </div>

@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { BackButton } from '../components/BackButton';
 import { ErrorBanner, LoadingState, StatusBadge } from '../components/Feedback';
 import { BookingRequestModal } from '../components/bookings/BookingRequestModal';
 import { RequestTimeline } from '../components/bookings/RequestTimeline';
@@ -68,9 +69,7 @@ export function BookingDetailPage() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-12 space-y-4">
         <ErrorBanner error={error} onRetry={reload} />
-        <Link to="/account/bookings" className="text-sm font-bold text-teal-700 hover:underline">
-          ← Back to My Bookings
-        </Link>
+        <BackButton to="/account/bookings" label="Back to My Bookings" />
       </div>
     );
   }
@@ -87,12 +86,7 @@ export function BookingDetailPage() {
   return (
     <div className="bg-[#FAF9F6] min-h-[75vh] py-8 sm:py-10">
       <div className="tn-container space-y-6">
-        <Link
-          to="/account/bookings"
-          className="inline-flex items-center text-xs font-bold text-teal-700 hover:underline"
-        >
-          ← Back to My Bookings
-        </Link>
+        <BackButton to="/account/bookings" label="Back to My Bookings" />
 
         {/* Booking Pass Card */}
         <div className="rounded-3xl bg-white border border-slate-200/90 shadow-sm overflow-hidden animate-fade-up">

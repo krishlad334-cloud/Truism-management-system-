@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { BackButton } from '../../components/BackButton';
 import { ErrorBanner, LoadingState } from '../../components/Feedback';
 import {
   InitialDeparturesEditor,
@@ -171,13 +172,8 @@ export function AdminPackageFormPage() {
 
   return (
     <div className="space-y-6 animate-fade-up">
-      <div className="space-y-2">
-        <Link
-          to="/admin/packages"
-          className="inline-flex items-center text-xs font-bold text-teal-700 hover:underline"
-        >
-          ← Back to Packages
-        </Link>
+      <div className="space-y-3">
+        <BackButton to="/admin/packages" label="Back to Packages" />
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display tracking-tight">
           {isEdit ? 'Edit Tour Package' : 'Create Tour Package'}
         </h2>

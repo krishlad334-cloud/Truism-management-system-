@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { BackButton } from '../../components/BackButton';
 import { ErrorBanner, LoadingState, StatusBadge } from '../../components/Feedback';
 import { RequestTimeline } from '../../components/bookings/RequestTimeline';
 import { useAsyncData } from '../../hooks/useAsyncData';
@@ -42,12 +43,7 @@ export function AdminBookingDetailPage() {
 
   return (
     <div className="space-y-6 animate-fade-up">
-      <Link
-        to="/admin/bookings"
-        className="inline-flex items-center text-xs font-bold text-teal-700 hover:underline"
-      >
-        ← Back to Bookings
-      </Link>
+      <BackButton to="/admin/bookings" label="Back to Bookings" />
 
       <ErrorBanner error={actionError} />
 

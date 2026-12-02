@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { BackButton } from '../../components/BackButton';
 import { ErrorBanner, LoadingState, StatusBadge } from '../../components/Feedback';
 import { useAsyncData } from '../../hooks/useAsyncData';
 import { apiClient } from '../../services/api';
@@ -26,12 +27,7 @@ export function AdminCustomerDetailPage() {
 
   return (
     <div className="space-y-6 animate-fade-up">
-      <Link
-        to="/admin/customers"
-        className="inline-flex items-center text-xs font-bold text-teal-700 hover:underline"
-      >
-        ← Back to Customers
-      </Link>
+      <BackButton to="/admin/customers" label="Back to Customers" />
 
       <div className="rounded-3xl bg-white border border-slate-200/90 shadow-xs overflow-hidden">
         <div className="bg-gradient-to-r from-[#0B1120] via-[#0F172A] to-[#0F766E] text-white p-6 flex flex-wrap items-center justify-between gap-4">

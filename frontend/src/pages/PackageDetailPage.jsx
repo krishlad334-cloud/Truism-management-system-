@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { BackButton } from '../components/BackButton';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { ErrorBanner, LoadingState } from '../components/Feedback';
 import { useAuth } from '../context/useAuth';
@@ -45,9 +46,7 @@ export function PackageDetailPage() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-12 space-y-4">
         <ErrorBanner error={error} onRetry={reload} />
-        <Link to="/packages" className="inline-block text-sm font-bold text-teal-700 hover:underline">
-          ← Back to Packages
-        </Link>
+        <BackButton to="/packages" label="Back to Packages" />
       </div>
     );
   }

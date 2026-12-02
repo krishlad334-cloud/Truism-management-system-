@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { BackButton } from '../components/BackButton';
 import { ErrorBanner, LoadingState } from '../components/Feedback';
 import { DemoPaymentSelector } from '../components/checkout/DemoPaymentSelector';
 import { TravellerListSection } from '../components/checkout/TravellerListSection';
@@ -155,9 +156,7 @@ export function CheckoutPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-12 space-y-4">
         <ErrorBanner error={loadError} onRetry={reload} />
-        <Link to="/packages" className="inline-block text-sm font-bold text-teal-700 hover:underline">
-          ← Back to Packages
-        </Link>
+        <BackButton to="/packages" label="Back to Packages" />
       </div>
     );
   }
@@ -169,12 +168,7 @@ export function CheckoutPage() {
       {/* Dark Slate & Teal Header */}
       <div className="bg-gradient-to-r from-[#0B1120] via-[#0F172A] to-[#0F766E] text-white py-9 border-b border-slate-800">
         <div className="tn-container space-y-3">
-          <Link
-            to={`/packages/${pkg._id}`}
-            className="inline-flex items-center text-xs font-bold text-teal-300 hover:text-white transition-colors"
-          >
-            ← Back to Package Details
-          </Link>
+          <BackButton to={`/packages/${pkg._id}`} label="Back to Package Details" theme="dark" />
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <h1 className="text-2xl sm:text-3xl font-extrabold font-display">Tour Checkout</h1>
