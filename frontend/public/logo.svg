@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none">
+  <defs>
+    <linearGradient id="logoBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="55%" stop-color="#0F766E" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="logoSun" x1="36" y1="12" x2="52" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F97316" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#logoBg)" />
+  <circle cx="44" cy="20" r="7.5" fill="url(#logoSun)" />
+  <path d="M13 45L26 23L34.5 35L40.5 27.5L51 45H13Z" fill="#FFFFFF" />
+  <path d="M26 23L30 45H13L26 23Z" fill="#CCFBF1" />
+  <path d="M12 49.5C19 46.5 26 46.5 33 49.5C40 52.5 46 51.5 52 48" stroke="#F97316" stroke-width="3.2" stroke-linecap="round" />
+  <text x="76" y="42" fill="#0F172A" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.8">Trip<tspan fill="#0D9488">Nova</tspan></text>
+</svg>
