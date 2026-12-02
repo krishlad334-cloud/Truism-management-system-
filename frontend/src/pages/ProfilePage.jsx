@@ -271,21 +271,13 @@ export function ProfilePage() {
           onSubmit={handlePasswordSubmit}
           className="lg:col-span-6 rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-sm space-y-5 animate-fade-up-delay-1"
         >
-          <div className="border-b border-slate-100 pb-4 flex items-start justify-between gap-3">
-            <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
-                Security Settings
-              </span>
-              <h2 className="text-xl font-extrabold text-slate-900 font-display mt-0.5">
-                Reset / Update Password
-              </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Verify your current password and store a fresh bcrypt-hashed secret.
-              </p>
-            </div>
-            <span className="rounded-full bg-teal-50 border border-teal-200 px-2.5 py-1 text-[10px] font-extrabold uppercase text-teal-700">
-              Bcrypt Protected
-            </span>
+          <div className="border-b border-slate-100 pb-4">
+            <h2 className="text-xl font-extrabold text-slate-900 font-display">
+              Reset / Update Password
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Verify your current password and store a fresh bcrypt-hashed secret.
+            </p>
           </div>
 
           <ErrorBanner error={pwError} />

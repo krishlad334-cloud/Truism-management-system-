@@ -5,9 +5,6 @@ export function AboutPage() {
     <div className="bg-[#FAF9F6] min-h-[75vh]">
       <div className="bg-gradient-to-r from-[#0B1120] via-[#0F172A] to-[#0F766E] text-white py-12 sm:py-14 border-b border-slate-800">
         <div className="tn-container space-y-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-400/30 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-200">
-            About TripNova
-          </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold font-display">
             Modern Tour &amp; Travel Architecture
           </h1>
@@ -68,9 +65,6 @@ export function ContactPage() {
     <div className="bg-[#FAF9F6] min-h-[75vh]">
       <div className="bg-gradient-to-r from-[#0B1120] via-[#0F172A] to-[#0F766E] text-white py-12 sm:py-14 border-b border-slate-800">
         <div className="tn-container space-y-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-400/30 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-200">
-            Support Center
-          </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold font-display">Contact TripNova</h1>
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl">
             Demonstration support desk channels for holiday guidance, digital passes, and departure coordination.

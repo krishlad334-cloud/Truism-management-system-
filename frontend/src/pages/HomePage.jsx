@@ -62,22 +62,19 @@ export function HomePage() {
 
       {/* Overlapping Trust Pillar Bento Grid */}
       <div className="tn-container -mt-8 relative z-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-6">
           {TRUST_ADVANTAGES.map((item, idx) => (
             <RevealSection key={item.code} delayMs={idx * 60}>
               <div className="h-full rounded-2xl bg-white border border-slate-200/90 p-5 shadow-lg shadow-slate-900/5 hover:-translate-y-1 hover:border-teal-300 transition-all duration-300">
-                <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-3 mb-3">
                   <span
                     className={`inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br ${item.accent} text-xs font-extrabold text-white shadow-xs`}
                   >
                     {item.code}
                   </span>
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
-                    TripNova Std
-                  </span>
+                  <h2 className="text-sm font-extrabold text-slate-900 font-display">{item.title}</h2>
                 </div>
-                <h2 className="text-sm font-extrabold text-slate-900 font-display">{item.title}</h2>
-                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">{item.detail}</p>
+                <p className="text-xs text-slate-600 leading-relaxed">{item.detail}</p>
               </div>
             </RevealSection>
           ))}
@@ -93,10 +90,7 @@ export function HomePage() {
           <section className="space-y-7">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
-                  Signature Regions
-                </span>
-                <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">
+                <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">
                   Curated Travel Destinations
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
@@ -119,7 +113,7 @@ export function HomePage() {
                 description="Destinations added from the Admin Console will appear here automatically."
               />
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
                 {destinations.map((dest) => (
                   <DestinationCard key={dest._id} destination={dest} />
                 ))}
@@ -133,10 +127,7 @@ export function HomePage() {
           <section className="space-y-7">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 border border-orange-200 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-orange-700">
-                  Fixed-Departure Deals
-                </span>
-                <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">
+                <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-display">
                   Trending Tour Packages
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
@@ -159,7 +150,7 @@ export function HomePage() {
                 description="Publish packages from the Admin Portal to populate the live tour storefront."
               />
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
                 {packages.map((pkg) => (
                   <PackageCard key={pkg._id} pkg={pkg} />
                 ))}

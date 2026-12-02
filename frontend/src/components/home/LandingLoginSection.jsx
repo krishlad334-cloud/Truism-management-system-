@@ -36,15 +36,8 @@ export function LandingLoginSection() {
       id="landing-login"
       className="relative overflow-hidden bg-gradient-to-br from-[#0B1120] via-[#0F172A] to-[#0F766E] py-16 text-white"
     >
-      <div
-        className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-teal-400/15 blur-3xl"
-        aria-hidden="true"
-      />
       <div className="relative tn-container grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
         <div className="lg:col-span-6 space-y-4">
-          <span className="inline-flex items-center gap-2 rounded-full bg-teal-500/20 border border-teal-400/30 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-teal-300">
-            Direct Portal Access
-          </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold leading-tight font-display">
             {isAuthenticated
               ? `Welcome back, ${user?.name}!`
@@ -74,10 +67,10 @@ export function LandingLoginSection() {
           {isAuthenticated ? (
             <div className="rounded-3xl bg-white text-slate-900 p-7 shadow-2xl border border-white/80 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
                   Active {user?.role} session
-                </span>
-                <p className="mt-2.5 text-xl font-extrabold font-display text-slate-900">{user?.name}</p>
+                </p>
+                <p className="mt-1 text-xl font-extrabold font-display text-slate-900">{user?.name}</p>
                 <p className="text-xs text-slate-500">{user?.email}</p>
               </div>
               <div className="flex flex-wrap gap-2.5">

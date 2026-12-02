@@ -46,10 +46,9 @@ export function AuthSplitShell({
 
             <div className="relative space-y-5">
               <BrandLogo variant="light" size="md" showTagline />
-              <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/20 border border-teal-400/30 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-200">
-                <span className="h-2 w-2 rounded-full bg-orange-400 animate-pulse" />
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-teal-300">
                 {badge}
-              </div>
+              </p>
               <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight font-display">{headline}</h1>
               <p className="text-sm text-slate-300 leading-relaxed">{subtitle}</p>
             </div>
@@ -62,10 +61,7 @@ export function AuthSplitShell({
                     alt={imageAlt || 'TripNova scenic travel'}
                     className="h-full w-full object-cover animate-ken-burns"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120]/85 via-transparent to-transparent" />
-                  <span className="absolute bottom-3 left-3 rounded-full glass-dark border border-white/20 px-3 py-1 text-[11px] font-bold text-teal-200">
-                    Verified Departures &amp; Fleet
-                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120]/75 via-transparent to-transparent" />
                 </div>
               )}
 

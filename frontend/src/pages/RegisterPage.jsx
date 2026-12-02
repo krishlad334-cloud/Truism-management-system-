@@ -78,10 +78,7 @@ export function RegisterPage() {
     >
       <div className="space-y-5">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-orange-700">
-            New Traveller Sign Up
-          </span>
-          <h2 className="mt-2.5 text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display">
             Create Your Account
           </h2>
           <p className="mt-1 text-xs text-slate-500">

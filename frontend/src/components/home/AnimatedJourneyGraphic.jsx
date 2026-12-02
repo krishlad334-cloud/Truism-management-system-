@@ -6,7 +6,6 @@ const JOURNEY_STEPS = [
     id: 'discover',
     step: '01',
     title: 'Curated Multi-Day Discovery',
-    tag: 'Live Catalog',
     summary: 'Filter destinations, nightly stays, day-by-day sightseeing stops, and exact INR fares.',
     metric: 'Rich Day-by-Day Stops',
   },
@@ -14,7 +13,6 @@ const JOURNEY_STEPS = [
     id: 'departure',
     step: '02',
     title: 'Real Departure & Fleet Match',
-    tag: 'Live Seat Pool',
     summary: 'Inspect bookable dates with live seat counts and conflict-free assigned tourist fleet.',
     metric: 'Assigned Coaches & Cars',
   },
@@ -22,7 +20,6 @@ const JOURNEY_STEPS = [
     id: 'checkout',
     step: '03',
     title: 'Atomic Seat Lock Checkout',
-    tag: 'Zero Overbooking',
     summary: 'Enter up to 10 travellers, pick departure city points, and confirm with idempotent safety.',
     metric: 'Concurrency Protected',
   },
@@ -30,7 +27,6 @@ const JOURNEY_STEPS = [
     id: 'slip',
     step: '04',
     title: 'PDF Slip & Online Requests',
-    tag: 'Self-Service',
     summary: 'Download branded printable PDF confirmation passes and manage cancellations or date swaps.',
     metric: 'Instant PDF Pass',
   },
@@ -46,44 +42,26 @@ export function AnimatedJourneyGraphic() {
         <RevealSection>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-teal-50 border border-teal-200 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-teal-700">
-                <span className="h-2 w-2 rounded-full bg-teal-500 animate-pulse" />
-                End-to-End Travel Architecture
-              </span>
-              <h2 className="mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 font-display">
-                From Inspiration to Boarding Pass in 4 Animated Steps
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 font-display">
+                From Inspiration to Boarding Pass in 4 Steps
               </h2>
             </div>
             <p className="text-sm text-slate-600 max-w-md leading-relaxed">
-              Click any step or waypoint below to inspect how each tour seamlessly flows from catalog search to PDF pass.
+              Click any step or waypoint below to inspect how each tour flows from catalog discovery to instant confirmation pass.
             </p>
           </div>
         </RevealSection>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Interactive Dark Obsidian SVG Route Canvas */}
           <RevealSection className="lg:col-span-6">
             <div className="relative rounded-3xl bg-[#0B1120] border border-slate-800 p-6 sm:p-8 text-white shadow-2xl overflow-hidden">
-              <div className="absolute inset-0 bg-dot-grid opacity-30 pointer-events-none" aria-hidden="true" />
-              <div
-                className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full bg-teal-500/20 blur-3xl animate-pulse-soft"
-                aria-hidden="true"
-              />
-              <div
-                className="pointer-events-none absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-orange-500/15 blur-3xl animate-pulse-soft"
-                aria-hidden="true"
-              />
-
               <div className="relative flex items-center justify-between gap-3 mb-4">
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-teal-300">
-                    Active Flow Telemetry
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal-300">
+                    Step {activeStep.step} · {activeStep.metric}
                   </p>
                   <h3 className="text-xl font-extrabold font-display mt-0.5">{activeStep.title}</h3>
                 </div>
-                <span className="rounded-full bg-orange-500/20 border border-orange-400/40 px-3 py-1 text-xs font-extrabold text-orange-300">
-                  Step {activeStep.step}
-                </span>
               </div>
 
               <div className="relative my-3">
@@ -171,23 +149,14 @@ export function AnimatedJourneyGraphic() {
                 </svg>
               </div>
 
-              <div className="relative rounded-2xl bg-slate-900/90 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-teal-400">
-                    {activeStep.metric}
-                  </span>
-                  <p className="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed">
-                    {activeStep.summary}
-                  </p>
-                </div>
-                <span className="shrink-0 rounded-xl bg-teal-500/15 border border-teal-400/30 px-3.5 py-2 text-xs font-extrabold text-teal-300 text-center">
-                  {activeStep.tag}
-                </span>
+              <div className="relative rounded-2xl bg-slate-900/90 border border-slate-800 p-4">
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  {activeStep.summary}
+                </p>
               </div>
             </div>
           </RevealSection>
 
-          {/* Right Step Selection Stack */}
           <RevealSection className="lg:col-span-6 space-y-3" delayMs={100}>
             {JOURNEY_STEPS.map((item, idx) => {
               const active = idx === activeStepIdx;
@@ -213,18 +182,7 @@ export function AnimatedJourneyGraphic() {
                       {item.step}
                     </span>
                     <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-base font-extrabold text-slate-900 font-display">{item.title}</h3>
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
-                            active
-                              ? 'bg-orange-100 text-orange-700'
-                              : 'bg-slate-100 text-slate-600'
-                          }`}
-                        >
-                          {item.tag}
-                        </span>
-                      </div>
+                      <h3 className="text-base font-extrabold text-slate-900 font-display">{item.title}</h3>
                       <p className="mt-1 text-sm text-slate-600 leading-relaxed">{item.summary}</p>
                     </div>
                   </div>

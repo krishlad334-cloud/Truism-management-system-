@@ -44,10 +44,7 @@ export function DestinationsPage() {
           aria-hidden="true"
         />
         <div className="relative tn-container flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-400/30 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-200">
-              Destination Directory
-            </span>
+          <div className="space-y-1.5">
             <h1 className="text-3xl sm:text-4xl font-extrabold font-display tracking-tight">
               All Tour Destinations
             </h1>

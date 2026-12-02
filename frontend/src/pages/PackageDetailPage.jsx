@@ -112,18 +112,11 @@ export function PackageDetailPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
 
-                <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-                  {pkg.destination?.name && (
-                    <span className="rounded-full glass-dark border border-white/20 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-teal-200">
-                      {pkg.destination.name}, {pkg.destination.state}
-                    </span>
-                  )}
-                  <span className="rounded-full bg-orange-500 px-3.5 py-1 text-xs font-extrabold text-white shadow-sm">
-                    {pkg.nights} Nights · {pkg.days} Days
-                  </span>
-                </div>
-
-                <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
+                <div className="absolute bottom-5 left-6 right-6 text-white space-y-1.5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-teal-300">
+                    {pkg.destination?.name ? `${pkg.destination.name}, ${pkg.destination.state} · ` : ''}
+                    {pkg.nights} Nights / {pkg.days} Days
+                  </p>
                   <h1 className="text-2xl sm:text-4xl font-extrabold font-display leading-tight">
                     {pkg.title}
                   </h1>
@@ -208,9 +201,8 @@ export function PackageDetailPage() {
                   {(pkg.pickupPoints || []).map((pt) => (
                     <span
                       key={pt}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 border border-orange-200/80 px-3.5 py-1.5 text-xs font-bold text-orange-800"
+                      className="rounded-lg bg-slate-100 border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-800"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-orange-500" aria-hidden="true" />
                       {pt}
                     </span>
                   ))}
@@ -266,18 +258,16 @@ export function PackageDetailPage() {
 
           {/* Right Sticky Conversion Sidebar */}
           <aside className="lg:col-span-4 rounded-3xl bg-white border border-slate-200/90 p-6 shadow-xl shadow-slate-900/5 space-y-5 lg:sticky lg:top-24 animate-fade-up-delay-1">
-            <div className="pb-4 border-b border-slate-100 flex items-end justify-between gap-2">
-              <div>
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                  Tour Fare Per Person
-                </p>
-                <p className="text-3xl font-extrabold text-slate-900 tabular-nums font-display mt-1">
+            <div className="pb-4 border-b border-slate-100">
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                Tour Fare Per Person
+              </p>
+              <div className="flex items-baseline justify-between gap-2 mt-1">
+                <p className="text-3xl font-extrabold text-slate-900 tabular-nums font-display">
                   {formatINR(pkg.pricePaise)}
                 </p>
+                <span className="text-xs font-semibold text-teal-700">Taxes included</span>
               </div>
-              <span className="rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-[11px] font-extrabold text-teal-700">
-                All Taxes Included
-              </span>
             </div>
 
             <div className="space-y-3">

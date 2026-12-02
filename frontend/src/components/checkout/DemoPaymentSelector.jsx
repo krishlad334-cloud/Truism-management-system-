@@ -28,8 +28,8 @@ export function DemoPaymentSelector({ method, onChange }) {
             Demo Payment Method
           </h2>
         </div>
-        <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-orange-700">
-          Simulated Only
+        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          Simulated Checkout
         </span>
       </div>
 

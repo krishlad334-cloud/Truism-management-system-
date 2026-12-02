@@ -13,20 +13,13 @@ export function DestinationCard({ destination }) {
           alt={destination.name}
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
 
-        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1 rounded-full glass-dark border border-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-400" aria-hidden="true" />
-            {destination.state}
-          </span>
-          <span className="rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-            {destination.country}
-          </span>
-        </div>
-
-        <div className="absolute bottom-4 left-4 right-4 text-white">
-          <h3 className="text-xl font-extrabold leading-tight font-display tracking-tight">
+        <div className="absolute bottom-4 left-5 right-5 text-white">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-teal-300">
+            {destination.state} · {destination.country}
+          </p>
+          <h3 className="text-xl font-extrabold leading-tight font-display tracking-tight mt-0.5">
             {destination.name}
           </h3>
         </div>
@@ -41,8 +34,8 @@ export function DestinationCard({ destination }) {
           <span className="text-xs font-bold text-teal-700 group-hover:text-teal-600 transition-colors">
             Explore destination packages
           </span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-50 text-teal-700 group-hover:bg-teal-600 group-hover:text-white transition-all duration-300">
-            <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+          <span className="text-sm font-bold text-teal-700 transition-transform duration-300 group-hover:translate-x-1">
+            →
           </span>
         </div>
       </div>
@@ -55,7 +48,6 @@ export function PackageCard({ pkg }) {
   const nextBookable = bookableDepartures[0] || null;
   const lowSeats = nextBookable && nextBookable.remainingSeats > 0 && nextBookable.remainingSeats <= 5;
   const itineraryDays = Array.isArray(pkg.itinerary) ? pkg.itinerary.length : 0;
-  const facilityCount = Array.isArray(pkg.facilities) ? pkg.facilities.length : 0;
 
   return (
     <Link
@@ -68,41 +60,25 @@ export function PackageCard({ pkg }) {
           alt={pkg.title}
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
 
-        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-          {pkg.destination?.name ? (
-            <span className="rounded-full glass-dark border border-white/15 px-3 py-1 text-[11px] font-bold tracking-wide text-white">
-              {pkg.destination.name}
-            </span>
-          ) : (
-            <span />
-          )}
-
-          {lowSeats ? (
-            <span className="rounded-full bg-orange-500 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm">
-              Only {nextBookable.remainingSeats} left
-            </span>
-          ) : (
-            <span className="rounded-full bg-teal-500/90 backdrop-blur-md px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white">
-              {pkg.nights}N · {pkg.days}D
-            </span>
-          )}
-        </div>
-
-        <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2 text-white">
-          <div className="flex flex-wrap gap-1.5">
-            {pkg.vehicle?.name && (
-              <span className="rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                {pkg.vehicle.name}
-              </span>
+        <div className="absolute bottom-4 left-5 right-5 text-white flex items-end justify-between gap-2">
+          <div>
+            {pkg.destination?.name && (
+              <p className="text-[11px] font-bold uppercase tracking-wider text-teal-300">
+                {pkg.destination.name}
+              </p>
             )}
-            {itineraryDays > 0 && (
-              <span className="rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                {itineraryDays}-Day Route
-              </span>
-            )}
+            <p className="text-xs font-bold text-slate-100 mt-0.5">
+              {pkg.nights} Nights / {pkg.days} Days
+              {pkg.vehicle?.name ? ` · ${pkg.vehicle.name}` : ''}
+            </p>
           </div>
+          {itineraryDays > 0 && (
+            <span className="text-[11px] font-bold text-slate-300 shrink-0">
+              {itineraryDays}-Day Route
+            </span>
+          )}
         </div>
       </div>
 
@@ -115,23 +91,15 @@ export function PackageCard({ pkg }) {
             {pkg.description}
           </p>
 
-          <div className="mt-3.5 flex flex-wrap gap-1.5">
+          <p className="mt-3 text-xs font-semibold">
             {nextBookable ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                Next: {formatDateOnly(nextBookable.date)} ({nextBookable.remainingSeats} seats)
+              <span className={lowSeats ? 'text-orange-600 font-bold' : 'text-teal-700'}>
+                Next departure: {formatDateOnly(nextBookable.date)} ({nextBookable.remainingSeats} seats left)
               </span>
             ) : (
-              <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
-                Inspect departures
-              </span>
+              <span className="text-amber-700">Inspect upcoming departure dates</span>
             )}
-            {facilityCount > 0 && (
-              <span className="rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700">
-                {facilityCount} facilities
-              </span>
-            )}
-          </div>
+          </p>
         </div>
 
         <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">

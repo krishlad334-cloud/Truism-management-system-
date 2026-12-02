@@ -51,15 +51,13 @@ export function DestinationDetailPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-[#0F172A]/65 to-[#0B1120]/30" />
 
-        <div className="relative z-10 tn-container py-14 sm:py-20 space-y-4">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Link
-              to="/destinations"
-              className="inline-flex items-center gap-1 rounded-full glass-dark border border-white/20 px-3.5 py-1 text-xs font-bold text-teal-300 hover:bg-white/15 transition-colors"
-            >
+        <div className="relative z-10 tn-container py-14 sm:py-20 space-y-3">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
+            <Link to="/destinations" className="text-teal-300 hover:text-white transition-colors">
               ← All Destinations
             </Link>
-            <span className="rounded-full bg-teal-500/20 border border-teal-400/30 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-teal-200">
+            <span className="text-slate-500">·</span>
+            <span className="uppercase tracking-wider text-slate-300">
               {destination.state}, {destination.country}
             </span>
           </div>

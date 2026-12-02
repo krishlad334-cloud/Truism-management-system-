@@ -43,10 +43,7 @@ export function BookingsHistoryPage() {
       <div className="bg-gradient-to-r from-[#0B1120] via-[#0F172A] to-[#0F766E] text-white py-11 border-b border-slate-800">
         <div className="tn-container flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-400/30 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-200">
-              Traveller Portal
-            </span>
-            <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold font-display">
+            <h1 className="text-2xl sm:text-4xl font-extrabold font-display">
               My Tour Bookings
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 mt-1">

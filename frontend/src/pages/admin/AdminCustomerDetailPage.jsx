@@ -28,7 +28,7 @@ export function AdminCustomerDetailPage() {
     <div className="space-y-6 animate-fade-up">
       <Link
         to="/admin/customers"
-        className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:border-teal-300 hover:text-teal-700 transition-colors"
+        className="inline-flex items-center text-xs font-bold text-teal-700 hover:underline"
       >
         ← Back to Customers
       </Link>

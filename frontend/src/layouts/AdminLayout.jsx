@@ -87,9 +87,6 @@ function SidebarContent({ user, onNavigate, onLogout }) {
           <Link to="/admin" onClick={onNavigate}>
             <BrandLogo variant="light" size="sm" showTagline />
           </Link>
-          <span className="rounded-md bg-teal-500/15 border border-teal-500/30 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-300">
-            TMS
-          </span>
         </div>
 
         <nav className="space-y-5">
@@ -198,19 +195,15 @@ export function AdminLayout() {
                 <path strokeLinecap="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className="hidden sm:inline-block rounded-md bg-teal-50 border border-teal-200 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-700">
-                Admin Console
-              </span>
+            <div className="min-w-0">
               <h1 className="text-base sm:text-lg font-extrabold text-slate-900 font-display truncate">
                 {pageTitle}
               </h1>
             </div>
           </div>
 
-          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-bold text-emerald-700">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-            Live Operations
+          <span className="hidden sm:inline text-xs font-semibold text-slate-500">
+            Operations Console
           </span>
         </header>
 

@@ -133,8 +133,8 @@ export function AdminRequestsPage() {
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-teal-700">
                       {reqItem.type}
                     </span>
                     <StatusBadge status={reqItem.status} />

@@ -160,7 +160,7 @@ export function CheckoutPage() {
         <div className="tn-container space-y-3">
           <Link
             to={`/packages/${pkg._id}`}
-            className="inline-flex items-center gap-1 rounded-full bg-white/10 border border-white/20 px-3 py-1 text-xs font-bold text-teal-200 hover:bg-white/20 transition-colors"
+            className="inline-flex items-center text-xs font-bold text-teal-300 hover:text-white transition-colors"
           >
             ← Back to Package Details
           </Link>
@@ -171,20 +171,9 @@ export function CheckoutPage() {
                 Simulated settlement flow — no real card or UPI credentials are stored or transmitted.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-              <span className="rounded-full bg-teal-500/20 border border-teal-400/30 px-3 py-1 text-teal-200">
-                1. Departure
-              </span>
-              <span className="rounded-full bg-teal-500/20 border border-teal-400/30 px-3 py-1 text-teal-200">
-                2. Travellers
-              </span>
-              <span className="rounded-full bg-teal-500/20 border border-teal-400/30 px-3 py-1 text-teal-200">
-                3. Contact
-              </span>
-              <span className="rounded-full bg-orange-500/20 border border-orange-400/40 px-3 py-1 text-orange-200">
-                4. Demo Pass
-              </span>
-            </div>
+            <p className="text-xs font-semibold text-slate-400">
+              1. Departure · 2. Travellers · 3. Contact · 4. Demo Settlement
+            </p>
           </div>
         </div>
       </div>

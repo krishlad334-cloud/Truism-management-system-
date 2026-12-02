@@ -44,10 +44,10 @@ export function BookingSuccessPage() {
           <div className="bg-gradient-to-r from-[#0B1120] via-[#0F172A] to-[#0F766E] text-white p-7 sm:p-9">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-xs font-extrabold text-emerald-300">
-                  ✓ Seat Locked &amp; Demo Confirmed
-                </span>
-                <h1 className="mt-3 text-2xl sm:text-3xl font-extrabold font-display">
+                <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+                  Seat Locked &amp; Demo Confirmed
+                </p>
+                <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold font-display">
                   {booking.packageSnapshot?.title}
                 </h1>
                 <p className="text-sm text-teal-200 mt-1">

@@ -6,7 +6,6 @@ const HERO_SLIDES = [
     id: 'alpine-rail',
     image: '/images/hero-alpine.jpg',
     alt: 'Panoramic snow-capped mountain peaks, turquoise lake, and scenic mountain train',
-    badge: 'Trending Theme · Alpine Rail & Valley Passes',
     headline: 'Curated Journeys Crafted for Effortless Exploration',
     subtitle:
       'Discover alpine panoramas, sunlit coastlines, and heritage lake circuits with verified highway fleet, fixed departures, and transparent INR fares.',
@@ -17,7 +16,6 @@ const HERO_SLIDES = [
     id: 'coastal-sun',
     image: '/images/dest-coastal-bay.jpg',
     alt: 'Palm-fringed turquoise bay and sunlit coastal cliffs at golden hour',
-    badge: 'Coastal Circuits · Sun & Turquoise Bays',
     headline: 'Golden-Hour Coastlines & Seamless Transfers',
     subtitle:
       'Book seaside itineraries backed by dedicated tourist coaches, day-by-day route stops, and instant digital booking passes.',
@@ -28,7 +26,6 @@ const HERO_SLIDES = [
     id: 'heritage-royal',
     image: '/images/dest-heritage-lake.jpg',
     alt: 'Golden-hour sandstone heritage palace reflected on calm lake waters',
-    badge: 'Cultural Signature · Royal Heritage Trails',
     headline: 'Timeless Palaces, Lakes & Guided Day Stops',
     subtitle:
       'Immerse in storied lakefront forts and curated local culture with atomic seat reservation and zero hidden charges.',
@@ -62,8 +59,7 @@ export function HeroCarouselSection() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-[#0B1120] text-white min-h-[580px] sm:min-h-[630px] flex items-center">
-      {/* Stacked Cross-Fade Ken Burns Photos */}
+    <section className="relative overflow-hidden bg-[#0B1120] text-white min-h-[560px] sm:min-h-[610px] flex items-center">
       {HERO_SLIDES.map((slide, idx) => (
         <img
           key={slide.id}
@@ -75,29 +71,12 @@ export function HeroCarouselSection() {
         />
       ))}
 
-      {/* Atmospheric Multi-Stop Obsidian Vignette */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#0B1120]/95 via-[#0F172A]/75 to-[#0B1120]/45" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-[#0B1120]/50" />
-
-      {/* Subtle Glow Orbs */}
-      <div
-        className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-teal-500/20 blur-3xl animate-pulse-soft"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-orange-500/15 blur-3xl animate-pulse-soft"
-        aria-hidden="true"
-      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-[#0B1120]/45" />
 
       <div className="relative z-10 tn-container py-14 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
-          {/* Left Hero Story & Single Unified Search Bar */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="animate-fade-up inline-flex items-center gap-2.5 rounded-full glass-dark border border-teal-400/30 px-4 py-1.5 text-xs font-bold tracking-wide text-teal-200 shadow-lg">
-              <span className="h-2 w-2 rounded-full bg-orange-400 animate-ping" />
-              <span>{currentHero.badge}</span>
-            </div>
-
             <h1
               key={currentHero.id}
               className="animate-fade-up text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] font-display text-white max-w-4xl"
@@ -109,7 +88,6 @@ export function HeroCarouselSection() {
               {currentHero.subtitle}
             </p>
 
-            {/* Single Clean Frosted Search Bar */}
             <form
               onSubmit={handleSearchSubmit}
               className="animate-fade-up-delay-2 glass-panel rounded-3xl sm:rounded-2xl p-2.5 sm:p-3 shadow-2xl shadow-slate-950/50 border border-white/60 grid grid-cols-1 sm:grid-cols-12 gap-2.5 text-slate-900"
@@ -164,26 +142,15 @@ export function HeroCarouselSection() {
             </form>
           </div>
 
-          {/* Right Animated Floating Visual Telemetry Showcase */}
           <div className="hidden lg:flex lg:col-span-4 justify-end">
             <div className="w-full max-w-md space-y-4 animate-float-slow">
               <div className="rounded-3xl glass-dark border border-white/15 p-5 shadow-2xl space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-teal-300">
-                    TripNova Telemetry
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    Live Inventory
-                  </span>
-                </div>
-
                 <div className="rounded-2xl bg-slate-900/90 border border-slate-700/70 p-4">
-                  <p className="text-xs font-semibold text-slate-400">Featured Advantage</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-teal-300">Featured Experience</p>
                   <p className="mt-1 text-lg font-extrabold text-white font-display">
                     {currentHero.highlightStat}
                   </p>
-                  <p className="mt-0.5 text-xs text-teal-200/80">{currentHero.highlightSub}</p>
+                  <p className="mt-0.5 text-xs text-slate-300">{currentHero.highlightSub}</p>
                 </div>
 
                 <div className="space-y-2">
@@ -203,7 +170,7 @@ export function HeroCarouselSection() {
                         <span className="text-[10px] text-teal-300">0{idx + 1}</span>
                       </div>
                       {idx === heroIndex && (
-                        <div className="mt-2 h-1 w-full rounded-full bg-slate-700 overflow-hidden">
+                        <div className="mt-2 h-1 w-full bg-slate-700 overflow-hidden">
                           <div className="h-full bg-gradient-to-r from-teal-400 to-orange-400 hero-progress-bar" />
                         </div>
                       )}
@@ -215,7 +182,6 @@ export function HeroCarouselSection() {
           </div>
         </div>
 
-        {/* Mobile Slide Dots */}
         <div className="mt-8 flex lg:hidden items-center justify-center gap-2">
           {HERO_SLIDES.map((slide, idx) => (
             <button

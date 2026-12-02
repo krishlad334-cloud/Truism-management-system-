@@ -113,10 +113,7 @@ export function PackagesPage() {
           className="pointer-events-none absolute -top-20 right-10 h-64 w-64 rounded-full bg-teal-400/15 blur-3xl"
           aria-hidden="true"
         />
-        <div className="relative tn-container space-y-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-400/30 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-teal-200">
-            Tour Explorer
-          </span>
+        <div className="relative tn-container space-y-1.5">
           <h1 className="text-3xl sm:text-4xl font-extrabold font-display tracking-tight">
             Find Your Curated Tour Package
           </h1>

@@ -44,7 +44,7 @@ export function AdminBookingDetailPage() {
     <div className="space-y-6 animate-fade-up">
       <Link
         to="/admin/bookings"
-        className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:border-teal-300 hover:text-teal-700 transition-colors"
+        className="inline-flex items-center text-xs font-bold text-teal-700 hover:underline"
       >
         ← Back to Bookings
       </Link>
@@ -54,10 +54,10 @@ export function AdminBookingDetailPage() {
       <div className="rounded-3xl bg-white border border-slate-200/90 shadow-xs overflow-hidden">
         <div className="bg-gradient-to-r from-[#0B1120] via-[#0F172A] to-[#0F766E] text-white p-6 sm:p-8 flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               <span className="text-sm font-extrabold text-teal-300 font-display">{booking.bookingCode}</span>
-              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-0.5 text-[11px] font-bold text-slate-200">
-                Revision #{booking.revision}
+              <span className="text-xs font-semibold text-slate-300">
+                Rev #{booking.revision}
               </span>
               <StatusBadge status={booking.status} />
               {payment && <StatusBadge status={payment.status} label={`Payment: ${payment.status}`} />}

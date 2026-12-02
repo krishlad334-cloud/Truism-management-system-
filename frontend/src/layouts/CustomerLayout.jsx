@@ -28,8 +28,7 @@ export function CustomerLayout() {
       {/* Minimal Status Ribbon */}
       <div className="bg-[#0B1120] text-slate-300 text-[11px] sm:text-xs py-2 border-b border-slate-800/80">
         <div className="tn-container flex items-center justify-between gap-2">
-          <p className="font-medium flex items-center gap-2">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-teal-400 animate-pulse" aria-hidden="true" />
+          <p className="font-medium">
             Verified Fixed-Departure Tours <span className="text-slate-600">·</span> Assigned Highway Fleet{' '}
             <span className="hidden sm:inline text-slate-600">·</span>{' '}
             <span className="hidden sm:inline">Instant Digital Boarding Slips</span>
@@ -247,14 +246,10 @@ export function CustomerLayout() {
             <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-white mb-3.5">
               Operations Notice
             </h3>
-            <p className="text-xs text-slate-400 leading-relaxed mb-3">
+            <p className="text-xs text-slate-400 leading-relaxed">
               Fares displayed in INR (₹). Checkout runs through our built-in demo settlement gateway—zero real card
               charges apply during exploration.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full bg-slate-900 border border-slate-800 px-3 py-1 text-[11px] font-semibold text-teal-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
-              API &amp; Inventory Connected
-            </div>
           </div>
         </div>
 

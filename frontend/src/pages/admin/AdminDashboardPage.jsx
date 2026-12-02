@@ -130,14 +130,11 @@ export function AdminDashboardPage() {
       <div className="rounded-3xl bg-white border border-slate-200/90 p-6 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
-              Fulfilment Health
-            </span>
-            <h3 className="text-lg font-extrabold text-slate-900 font-display mt-0.5">
+            <h3 className="text-lg font-extrabold text-slate-900 font-display">
               Booking Retention Ratio
             </h3>
           </div>
-          <span className="rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-xs font-extrabold text-teal-700 tabular-nums">
+          <span className="text-sm font-extrabold text-teal-700 tabular-nums">
             {fulfilmentRate}% retained
           </span>
         </div>
