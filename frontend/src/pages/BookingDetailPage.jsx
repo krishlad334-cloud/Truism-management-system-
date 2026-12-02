@@ -19,6 +19,7 @@ export function BookingDetailPage() {
   const [rescheduleOptions, setRescheduleOptions] = useState([]);
   const [loadingOptions, setLoadingOptions] = useState(false);
   const [modalLoadError, setModalLoadError] = useState(null);
+  const [copiedCode, setCopiedCode] = useState(false);
 
   const fetchBookingAndRequests = useCallback(async () => {
     const [detailRes, reqRes] = await Promise.all([
@@ -99,6 +100,21 @@ export function BookingDetailPage() {
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="text-sm font-extrabold text-teal-300 font-display">{booking.bookingCode}</span>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(booking.bookingCode || '');
+                      setCopiedCode(true);
+                      window.setTimeout(() => setCopiedCode(false), 1800);
+                    } catch {
+                      setCopiedCode(false);
+                    }
+                  }}
+                  className="rounded-lg bg-white/10 hover:bg-white/20 px-2 py-0.5 text-[11px] font-bold text-teal-200 transition-colors cursor-pointer"
+                >
+                  {copiedCode ? '✓ Copied' : 'Copy Code'}
+                </button>
                 <span className="text-xs font-semibold text-slate-300">
                   Rev #{booking.revision}
                 </span>

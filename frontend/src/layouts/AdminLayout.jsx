@@ -207,7 +207,7 @@ export function AdminLayout() {
           </span>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 xl:px-10 max-w-[1720px] w-full mx-auto space-y-6">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 xl:px-10 w-full space-y-6">
           <Outlet />
         </main>
       </div>

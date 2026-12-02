@@ -9,6 +9,7 @@ import {
 } from '../../components/Feedback';
 import { useAsyncData } from '../../hooks/useAsyncData';
 import { apiClient } from '../../services/api';
+import { exportRowsToCsv } from '../../utils/csv';
 
 export function AdminCustomersPage() {
   const [searchInput, setSearchInput] = useState('');
@@ -42,28 +43,46 @@ export function AdminCustomersPage() {
           </p>
         </div>
 
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            setPage(1);
-            setQ(searchInput);
-          }}
-          className="flex gap-2"
-        >
-          <input
-            type="text"
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Search name, email, phone..."
-            className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
-          />
-          <button
-            type="submit"
-            className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-teal-700 transition-colors cursor-pointer"
+        <div className="flex flex-wrap gap-2">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              setPage(1);
+              setQ(searchInput);
+            }}
+            className="flex gap-2"
           >
-            Search
-          </button>
-        </form>
+            <input
+              type="text"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              placeholder="Search name, email, phone..."
+              className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-teal-700 transition-colors cursor-pointer"
+            >
+              Search
+            </button>
+          </form>
+
+          {items.length > 0 && (
+            <button
+              type="button"
+              onClick={() =>
+                exportRowsToCsv(
+                  'tripnova-customers.csv',
+                  ['Name', 'Email', 'Phone', 'Status'],
+                  items.map((c) => [c.name, c.email, c.phone || '', c.active ? 'active' : 'inactive'])
+                )
+              }
+              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-teal-300 hover:text-teal-700 transition-colors cursor-pointer"
+            >
+              Export CSV
+            </button>
+          )}
+        </div>
       </div>
 
       <ErrorBanner error={error} onRetry={reload} />

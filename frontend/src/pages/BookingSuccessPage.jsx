@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ErrorBanner, LoadingState, StatusBadge } from '../components/Feedback';
 import { useAsyncData } from '../hooks/useAsyncData';
@@ -8,6 +8,7 @@ import { formatDateOnly, formatDateTimeIST, formatINR } from '../utils/format';
 
 export function BookingSuccessPage() {
   const { id } = useParams();
+  const [copiedCode, setCopiedCode] = useState(false);
 
   const fetchBooking = useCallback(async () => {
     const res = await apiClient.get(`/bookings/${id}`);
@@ -50,10 +51,27 @@ export function BookingSuccessPage() {
                 <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold font-display">
                   {booking.packageSnapshot?.title}
                 </h1>
-                <p className="text-sm text-teal-200 mt-1">
-                  Booking Code:{' '}
-                  <span className="font-extrabold text-white tracking-wide">{booking.bookingCode}</span>{' '}
-                  · Revision #{booking.revision}
+                <p className="text-sm text-teal-200 mt-1 flex flex-wrap items-center gap-2">
+                  <span>
+                    Booking Code:{' '}
+                    <span className="font-extrabold text-white tracking-wide">{booking.bookingCode}</span>{' '}
+                    · Revision #{booking.revision}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(booking.bookingCode || '');
+                        setCopiedCode(true);
+                        window.setTimeout(() => setCopiedCode(false), 1800);
+                      } catch {
+                        setCopiedCode(false);
+                      }
+                    }}
+                    className="rounded-lg bg-white/10 hover:bg-white/20 px-2 py-0.5 text-[11px] font-bold text-teal-200 transition-colors cursor-pointer"
+                  >
+                    {copiedCode ? '✓ Copied' : 'Copy Code'}
+                  </button>
                 </p>
               </div>
               <StatusBadge status={booking.status} />

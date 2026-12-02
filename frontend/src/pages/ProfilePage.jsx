@@ -129,7 +129,7 @@ export function ProfilePage() {
 
   return (
     <div className="bg-[#FAF9F6] min-h-[78vh]">
-      {/* Dark Midnight & Teal Hero Header */}
+      {/* Dark Midnight & Teal Profile Banner */}
       <div className="bg-gradient-to-r from-[#0B1120] via-[#0F172A] to-[#0F766E] text-white py-11 border-b border-slate-800">
         <div className="tn-container flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="flex items-center gap-4">

@@ -7,8 +7,14 @@ import { formatDateOnly, formatINR } from '../../utils/format';
 
 export function AdminDashboardPage() {
   const fetchDashboard = useCallback(async () => {
-    const res = await apiClient.get('/admin/dashboard');
-    return res.data.data;
+    const [dashRes, reqRes] = await Promise.all([
+      apiClient.get('/admin/dashboard'),
+      apiClient.get('/admin/requests', { params: { status: 'pending', limit: 1 } }),
+    ]);
+    return {
+      ...dashRes.data.data,
+      pendingRequestsCount: reqRes.data.data?.pagination?.total || 0,
+    };
   }, []);
 
   const { data, loading, error, reload } = useAsyncData(
@@ -96,6 +102,7 @@ export function AdminDashboardPage() {
             className="rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm hover:from-orange-600 hover:to-orange-700 transition-all"
           >
             Review Requests Queue
+            {data.pendingRequestsCount > 0 ? ` (${data.pendingRequestsCount})` : ''}
           </Link>
           <Link
             to="/admin/packages/new"
@@ -105,6 +112,21 @@ export function AdminDashboardPage() {
           </Link>
         </div>
       </div>
+
+      {data.pendingRequestsCount > 0 && (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50/90 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs sm:text-sm font-bold text-amber-900">
+            {data.pendingRequestsCount} pending cancellation/reschedule{' '}
+            {data.pendingRequestsCount === 1 ? 'request awaits' : 'requests await'} admin decision.
+          </p>
+          <Link
+            to="/admin/requests"
+            className="text-xs font-extrabold text-amber-900 underline hover:text-orange-700"
+          >
+            Open Queue →
+          </Link>
+        </div>
+      )}
 
       {/* KPI Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

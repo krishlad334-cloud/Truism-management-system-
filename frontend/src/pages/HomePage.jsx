@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { DestinationCard, PackageCard } from '../components/CatalogCards';
+import { FaqAccordion } from '../components/FaqAccordion';
 import { EmptyState, ErrorBanner, LoadingState } from '../components/Feedback';
 import { RevealSection } from '../components/RevealSection';
 import { AnimatedJourneyGraphic } from '../components/home/AnimatedJourneyGraphic';
@@ -162,6 +163,11 @@ export function HomePage() {
 
       {/* Interactive Animated Journey Map Architecture */}
       <AnimatedJourneyGraphic />
+
+      {/* Operational Travel FAQ */}
+      <div className="tn-container py-14">
+        <FaqAccordion title="Frequently Asked Questions" />
+      </div>
 
       {/* Direct Customer Login From Landing Page */}
       <LandingLoginSection />

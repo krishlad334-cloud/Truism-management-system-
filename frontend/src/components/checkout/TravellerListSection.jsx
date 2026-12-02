@@ -1,4 +1,10 @@
-export function TravellerListSection({ travellers, onAdd, onRemove, onUpdate }) {
+export function TravellerListSection({
+  travellers,
+  maxTravellers = 10,
+  onAdd,
+  onRemove,
+  onUpdate,
+}) {
   return (
     <div className="rounded-3xl bg-white border border-slate-200/90 p-6 shadow-xs space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -7,13 +13,13 @@ export function TravellerListSection({ travellers, onAdd, onRemove, onUpdate }) 
             2
           </span>
           <h2 className="text-lg font-extrabold text-slate-900 font-display">
-            Traveller Manifest ({travellers.length}/10)
+            Traveller Manifest ({travellers.length}/{maxTravellers})
           </h2>
         </div>
 
         <button
           type="button"
-          disabled={travellers.length >= 10}
+          disabled={travellers.length >= maxTravellers}
           onClick={onAdd}
           className="rounded-xl bg-teal-50 border border-teal-200 px-3.5 py-2 text-xs font-extrabold text-teal-700 hover:bg-teal-100 disabled:opacity-45 transition-colors cursor-pointer"
         >

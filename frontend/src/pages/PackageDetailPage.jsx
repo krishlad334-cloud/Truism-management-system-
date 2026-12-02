@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { FaqAccordion } from '../components/FaqAccordion';
 import { ErrorBanner, LoadingState } from '../components/Feedback';
 import { useAuth } from '../context/useAuth';
 import { useAsyncData } from '../hooks/useAsyncData';
@@ -11,6 +12,8 @@ export function PackageDetailPage() {
   const navigate = useNavigate();
   const { isAdmin } = useAuth();
   const [selectedDepartureId, setSelectedDepartureId] = useState('');
+  const [travellerCount, setTravellerCount] = useState(1);
+  const [linkCopied, setLinkCopied] = useState(false);
 
   const fetchPackage = useCallback(async () => {
     const res = await apiClient.get(`/packages/${id}`);
@@ -51,17 +54,33 @@ export function PackageDetailPage() {
 
   if (!pkg) return null;
 
+  const maxSeats = Math.max(1, Math.min(10, selectedDep?.remainingSeats || 10));
+  const effectiveTravellers = Math.min(travellerCount, maxSeats);
+  const estimatedTotalPaise = pkg.pricePaise * effectiveTravellers;
+
   function handleBookNow() {
-    const query = activeDepartureId ? `?departureId=${activeDepartureId}` : '';
-    navigate(`/checkout/${pkg._id}${query}`);
+    const params = new URLSearchParams();
+    if (activeDepartureId) params.set('departureId', activeDepartureId);
+    if (effectiveTravellers > 1) params.set('travellers', String(effectiveTravellers));
+    const qs = params.toString();
+    navigate(`/checkout/${pkg._id}${qs ? `?${qs}` : ''}`);
+  }
+
+  async function handleCopyShareLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 2000);
+    } catch {
+      setLinkCopied(false);
+    }
   }
 
   const sortedItinerary = [...(pkg.itinerary || [])].sort((a, b) => a.day - b.day);
 
   return (
-    <div className="bg-[#FAF9F6] min-h-[75vh] py-6 sm:py-8">
+    <div className="bg-[#FAF9F6] min-h-[75vh] pt-6 pb-24 lg:py-8">
       <div className="tn-container space-y-6">
-        {/* Clean Breadcrumb Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <nav className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
             <Link to="/" className="hover:text-teal-700 transition-colors">Home</Link>
@@ -79,27 +98,31 @@ export function PackageDetailPage() {
               </>
             )}
             <span>/</span>
-            <span className="text-slate-900 font-bold truncate max-w-[240px]">{pkg.title}</span>
+            <span className="text-slate-900 font-bold truncate max-w-[260px]">{pkg.title}</span>
           </nav>
 
-          {/* Section Quick-Jump Anchor Pills */}
-          <div className="hidden sm:flex items-center gap-1.5 text-xs font-bold">
-            <a href="#overview" className="rounded-full bg-white border border-slate-200 px-3 py-1 text-slate-700 hover:border-teal-300 hover:text-teal-700">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <a href="#overview" className="hidden sm:inline-block rounded-xl bg-white border border-slate-200 px-3 py-1.5 text-slate-700 hover:border-teal-300 hover:text-teal-700">
               Overview
             </a>
-            <a href="#transport" className="rounded-full bg-white border border-slate-200 px-3 py-1 text-slate-700 hover:border-teal-300 hover:text-teal-700">
+            <a href="#transport" className="hidden sm:inline-block rounded-xl bg-white border border-slate-200 px-3 py-1.5 text-slate-700 hover:border-teal-300 hover:text-teal-700">
               Fleet &amp; Pickups
             </a>
-            <a href="#itinerary" className="rounded-full bg-white border border-slate-200 px-3 py-1 text-slate-700 hover:border-teal-300 hover:text-teal-700">
+            <a href="#itinerary" className="hidden sm:inline-block rounded-xl bg-white border border-slate-200 px-3 py-1.5 text-slate-700 hover:border-teal-300 hover:text-teal-700">
               Itinerary ({sortedItinerary.length}D)
             </a>
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              className="rounded-xl bg-white border border-slate-200 px-3 py-1.5 text-slate-700 hover:border-teal-300 hover:text-teal-700 transition-colors cursor-pointer"
+            >
+              {linkCopied ? '✓ Link Copied' : 'Share Tour'}
+            </button>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Main Content Column */}
           <div className="lg:col-span-8 space-y-6">
-            {/* Hero Visual Card */}
             <section
               id="overview"
               className="rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-sm animate-fade-up"
@@ -151,20 +174,17 @@ export function PackageDetailPage() {
               </div>
             </section>
 
-            {/* Fleet & Pickups Card */}
             <section
               id="transport"
               className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-5 animate-fade-up-delay-1"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
-                    Logistics &amp; Boarding
-                  </span>
-                  <h2 className="text-xl font-extrabold text-slate-900 font-display">
-                    Assigned Fleet &amp; Pickup Points
-                  </h2>
-                </div>
+              <div>
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">
+                  Logistics &amp; Boarding
+                </span>
+                <h2 className="text-xl font-extrabold text-slate-900 font-display">
+                  Assigned Fleet &amp; Pickup Points
+                </h2>
               </div>
 
               {pkg.vehicle?.name && (
@@ -210,7 +230,6 @@ export function PackageDetailPage() {
               </div>
             </section>
 
-            {/* Visual Day-by-Day Vertical Timeline Itinerary */}
             <section
               id="itinerary"
               className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6 animate-fade-up-delay-2"
@@ -254,9 +273,10 @@ export function PackageDetailPage() {
                 </div>
               )}
             </section>
+
+            <FaqAccordion />
           </div>
 
-          {/* Right Sticky Conversion Sidebar */}
           <aside className="lg:col-span-4 rounded-3xl bg-white border border-slate-200/90 p-6 shadow-xl shadow-slate-900/5 space-y-5 lg:sticky lg:top-24 animate-fade-up-delay-1">
             <div className="pb-4 border-b border-slate-100">
               <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
@@ -350,21 +370,41 @@ export function PackageDetailPage() {
             </div>
 
             {selectedDep && (
-              <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs text-slate-600 space-y-1.5">
-                <div className="flex justify-between">
-                  <span className="font-semibold">Selected Batch:</span>
-                  <span className="font-extrabold text-slate-900">{formatDateOnly(selectedDep.date)}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="font-semibold">Remaining Seats:</span>
-                  <span className="font-extrabold text-teal-700">{selectedDep.remainingSeats}</span>
-                </div>
-                {pkg.vehicle?.name && (
-                  <div className="flex justify-between">
-                    <span className="font-semibold">Fleet:</span>
-                    <span className="font-bold text-slate-900 truncate max-w-[160px]">{pkg.vehicle.name}</span>
+              <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold text-slate-700">Traveller Estimator</span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={effectiveTravellers <= 1}
+                      onClick={() => setTravellerCount((c) => Math.max(1, c - 1))}
+                      aria-label="Decrease travellers"
+                      className="h-7 w-7 rounded-lg border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                    >
+                      −
+                    </button>
+                    <span className="w-6 text-center text-sm font-extrabold text-slate-900 tabular-nums">
+                      {effectiveTravellers}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={effectiveTravellers >= maxSeats}
+                      onClick={() => setTravellerCount((c) => Math.min(maxSeats, c + 1))}
+                      aria-label="Increase travellers"
+                      className="h-7 w-7 rounded-lg border border-slate-300 bg-white text-sm font-extrabold text-slate-700 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
+                    >
+                      +
+                    </button>
                   </div>
-                )}
+                </div>
+                <div className="pt-2 border-t border-slate-200/70 flex items-center justify-between text-xs">
+                  <span className="font-semibold text-slate-500">
+                    Estimated Group Total ({effectiveTravellers}x):
+                  </span>
+                  <span className="text-sm font-extrabold text-teal-700 tabular-nums font-display">
+                    {formatINR(estimatedTotalPaise)}
+                  </span>
+                </div>
               </div>
             )}
 
@@ -379,7 +419,9 @@ export function PackageDetailPage() {
                 onClick={handleBookNow}
                 className="w-full rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-orange-500/25 hover:from-orange-600 hover:to-orange-700 disabled:opacity-50 transition-all cursor-pointer"
               >
-                {bookableDepartures.length === 0 ? 'No Bookable Departures' : 'Reserve Seats & Checkout →'}
+                {bookableDepartures.length === 0
+                  ? 'No Bookable Departures'
+                  : `Reserve ${effectiveTravellers} ${effectiveTravellers === 1 ? 'Seat' : 'Seats'} →`}
               </button>
             )}
 
@@ -396,6 +438,28 @@ export function PackageDetailPage() {
           </aside>
         </div>
       </div>
+
+      {/* Sticky Mobile Bottom Conversion Bar */}
+      {!isAdmin && (
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3 shadow-2xl">
+          <div>
+            <p className="text-[10px] font-bold uppercase text-slate-500">
+              {effectiveTravellers} {effectiveTravellers === 1 ? 'Traveller' : 'Travellers'}
+            </p>
+            <p className="text-lg font-extrabold text-slate-900 tabular-nums font-display leading-tight">
+              {formatINR(estimatedTotalPaise)}
+            </p>
+          </div>
+          <button
+            type="button"
+            disabled={bookableDepartures.length === 0 || !activeDepartureId}
+            onClick={handleBookNow}
+            className="rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-sm disabled:opacity-50 cursor-pointer"
+          >
+            {bookableDepartures.length === 0 ? 'Sold Out' : 'Reserve Seats →'}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

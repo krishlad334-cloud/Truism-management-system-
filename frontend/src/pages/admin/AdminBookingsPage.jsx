@@ -9,6 +9,7 @@ import {
 } from '../../components/Feedback';
 import { useAsyncData } from '../../hooks/useAsyncData';
 import { apiClient } from '../../services/api';
+import { exportRowsToCsv } from '../../utils/csv';
 import { formatDateOnly, formatINR } from '../../utils/format';
 
 export function AdminBookingsPage() {
@@ -82,6 +83,31 @@ export function AdminBookingsPage() {
               Search
             </button>
           </form>
+
+          {items.length > 0 && (
+            <button
+              type="button"
+              onClick={() =>
+                exportRowsToCsv(
+                  'tripnova-bookings.csv',
+                  ['Code', 'Customer', 'Email', 'Package', 'Travel Date', 'Travellers', 'Total INR', 'Status'],
+                  items.map((b) => [
+                    b.bookingCode,
+                    b.userId?.name || b.contactName,
+                    b.userId?.email || b.contactEmail,
+                    b.packageSnapshot?.title || '',
+                    formatDateOnly(b.travelDate),
+                    b.travellers?.length || 0,
+                    ((b.totalPaise || 0) / 100).toFixed(2),
+                    b.status,
+                  ])
+                )
+              }
+              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-teal-300 hover:text-teal-700 transition-colors cursor-pointer"
+            >
+              Export CSV
+            </button>
+          )}
         </div>
       </div>
 

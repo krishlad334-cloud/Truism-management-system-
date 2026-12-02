@@ -14,11 +14,18 @@ export function CheckoutPage() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const requestedDepId = searchParams.get('departureId') || '';
+  const requestedCount = Math.max(
+    1,
+    Math.min(10, Number(searchParams.get('travellers')) || 1)
+  );
 
   const [selectedDepartureId, setSelectedDepartureId] = useState('');
-  const [travellers, setTravellers] = useState(() => [
-    { name: user?.name || '', age: 26 },
-  ]);
+  const [travellers, setTravellers] = useState(() =>
+    Array.from({ length: requestedCount }, (_, idx) => ({
+      name: idx === 0 ? user?.name || '' : '',
+      age: 26,
+    }))
+  );
   const [contactName, setContactName] = useState(() => user?.name || '');
   const [contactEmail, setContactEmail] = useState(() => user?.email || '');
   const [contactPhone, setContactPhone] = useState(() => user?.phone || '');
@@ -67,9 +74,13 @@ export function CheckoutPage() {
   );
 
   const totalPaise = (pkg?.pricePaise || 0) * travellers.length;
+  const maxSelectableSeats = Math.max(
+    1,
+    Math.min(10, selectedDeparture?.remainingSeats || 10)
+  );
 
   function addTraveller() {
-    if (travellers.length < 10) {
+    if (travellers.length < maxSelectableSeats) {
       setTravellers((prev) => [...prev, { name: '', age: 25 }]);
     }
   }
@@ -240,6 +251,7 @@ export function CheckoutPage() {
 
             <TravellerListSection
               travellers={travellers}
+              maxTravellers={maxSelectableSeats}
               onAdd={addTraveller}
               onRemove={removeTraveller}
               onUpdate={updateTraveller}

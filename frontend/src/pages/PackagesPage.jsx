@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PackageCard } from '../components/CatalogCards';
 import {
@@ -21,6 +21,7 @@ const BUDGET_PRESETS = [
 export function PackagesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [destinations, setDestinations] = useState([]);
+  const [sortBy, setSortBy] = useState('recommended');
 
   const [qInput, setQInput] = useState(searchParams.get('q') || '');
   const [destInput, setDestInput] = useState(searchParams.get('destinationId') || '');
@@ -60,8 +61,26 @@ export function PackagesPage() {
     'Failed to load tour packages'
   );
 
-  const items = data?.items || [];
   const pagination = data?.pagination || null;
+
+  const sortedItems = useMemo(() => {
+    const list = [...(data?.items || [])];
+    if (sortBy === 'price-asc') {
+      return list.sort((a, b) => (a.pricePaise || 0) - (b.pricePaise || 0));
+    }
+    if (sortBy === 'price-desc') {
+      return list.sort((a, b) => (b.pricePaise || 0) - (a.pricePaise || 0));
+    }
+    if (sortBy === 'days-asc') {
+      return list.sort((a, b) => (a.days || 0) - (b.days || 0));
+    }
+    if (sortBy === 'departure-soon') {
+      const nextDate = (pkg) =>
+        (pkg.departures || []).find((d) => d.isBookable)?.date || '9999-12-31';
+      return list.sort((a, b) => nextDate(a).localeCompare(nextDate(b)));
+    }
+    return list;
+  }, [data?.items, sortBy]);
 
   function applyFilters(e) {
     e.preventDefault();
@@ -87,12 +106,25 @@ export function PackagesPage() {
     setSearchParams(next);
   }
 
+  function clearSingleParam(key) {
+    const next = new URLSearchParams(searchParams);
+    next.delete(key);
+    next.set('page', '1');
+    if (key === 'q') setQInput('');
+    if (key === 'destinationId') setDestInput('');
+    if (key === 'minInr') setMinInrInput('');
+    if (key === 'maxInr') setMaxInrInput('');
+    if (key === 'days') setDaysInput('');
+    setSearchParams(next);
+  }
+
   function resetFilters() {
     setQInput('');
     setDestInput('');
     setMinInrInput('');
     setMaxInrInput('');
     setDaysInput('');
+    setSortBy('recommended');
     setSearchParams({});
   }
 
@@ -104,10 +136,25 @@ export function PackagesPage() {
 
   const activeMin = searchParams.get('minInr') || '';
   const activeMax = searchParams.get('maxInr') || '';
+  const activeQ = searchParams.get('q') || '';
+  const activeDestId = searchParams.get('destinationId') || '';
+  const activeDays = searchParams.get('days') || '';
+
+  const activeFilters = [
+    activeQ ? { key: 'q', label: `Keyword: ${activeQ}` } : null,
+    activeDestId
+      ? {
+          key: 'destinationId',
+          label: `Destination: ${destinations.find((d) => d._id === activeDestId)?.name || 'Selected'}`,
+        }
+      : null,
+    activeMin ? { key: 'minInr', label: `Min: ₹${Number(activeMin).toLocaleString('en-IN')}` } : null,
+    activeMax ? { key: 'maxInr', label: `Max: ₹${Number(activeMax).toLocaleString('en-IN')}` } : null,
+    activeDays ? { key: 'days', label: `Up to ${activeDays} days` } : null,
+  ].filter(Boolean);
 
   return (
     <div className="bg-[#FAF9F6] min-h-[75vh]">
-      {/* Dark Slate & Teal Header */}
       <div className="relative overflow-hidden bg-gradient-to-r from-[#0B1120] via-[#0F172A] to-[#0F766E] text-white py-12 border-b border-slate-800">
         <div
           className="pointer-events-none absolute -top-20 right-10 h-64 w-64 rounded-full bg-teal-400/15 blur-3xl"
@@ -123,8 +170,7 @@ export function PackagesPage() {
         </div>
       </div>
 
-      <div className="tn-container -mt-6 relative z-10 pb-12 space-y-8">
-        {/* Elevated Frosted Filter Card */}
+      <div className="tn-container -mt-6 relative z-10 pb-12 space-y-6">
         <form
           onSubmit={applyFilters}
           className="rounded-3xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-xl shadow-slate-900/5 space-y-4"
@@ -210,7 +256,6 @@ export function PackagesPage() {
             </div>
           </div>
 
-          {/* Quick Budget Presets & Actions */}
           <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
@@ -223,7 +268,7 @@ export function PackagesPage() {
                     key={preset.label}
                     type="button"
                     onClick={() => applyBudgetPreset(preset.min, preset.max)}
-                    className={`rounded-full px-3 py-1 text-xs font-bold border transition-colors cursor-pointer ${
+                    className={`rounded-xl px-3 py-1.5 text-xs font-bold border transition-colors cursor-pointer ${
                       isSelected
                         ? 'bg-teal-600 text-white border-teal-600'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-teal-300'
@@ -253,11 +298,50 @@ export function PackagesPage() {
           </div>
         </form>
 
+        {/* Results Count, Removable Filter Controls & Sort Selector */}
+        {!loading && !error && (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200/80 rounded-2xl px-4 py-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-bold text-slate-700">
+                {pagination?.total ?? sortedItems.length} packages found
+              </span>
+              {activeFilters.map((f) => (
+                <button
+                  key={f.key}
+                  type="button"
+                  onClick={() => clearSingleParam(f.key)}
+                  className="inline-flex items-center gap-1 rounded-lg bg-teal-50 border border-teal-200 px-2.5 py-1 text-xs font-bold text-teal-800 hover:bg-teal-100 transition-colors cursor-pointer"
+                >
+                  {f.label} <span aria-hidden="true">×</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2 text-xs">
+              <label htmlFor="pkg-sort" className="font-bold text-slate-500">
+                Sort by:
+              </label>
+              <select
+                id="pkg-sort"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 font-bold text-slate-800 focus:border-teal-600 focus:outline-none"
+              >
+                <option value="recommended">Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="days-asc">Duration: Shortest First</option>
+                <option value="departure-soon">Earliest Departure</option>
+              </select>
+            </div>
+          </div>
+        )}
+
         {error && <ErrorBanner error={error} onRetry={reload} />}
 
         {loading ? (
           <LoadingState variant="cards" count={6} />
-        ) : items.length === 0 ? (
+        ) : sortedItems.length === 0 ? (
           <EmptyState
             title="No packages match these filters"
             description="Adjust your price range, duration, or search keyword to discover more departures."
@@ -273,8 +357,8 @@ export function PackagesPage() {
           />
         ) : (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {items.map((pkg) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+              {sortedItems.map((pkg) => (
                 <PackageCard key={pkg._id} pkg={pkg} />
               ))}
             </div>

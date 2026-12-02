@@ -80,6 +80,14 @@ export function LandingLoginSection() {
                 >
                   {isAdmin ? 'Open Admin Console →' : 'Go to My Bookings →'}
                 </Link>
+                {!isAdmin && (
+                  <Link
+                    to="/account/profile"
+                    className="rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors"
+                  >
+                    Profile &amp; Password
+                  </Link>
+                )}
                 <button
                   type="button"
                   onClick={logout}

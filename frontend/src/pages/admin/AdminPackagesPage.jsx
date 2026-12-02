@@ -135,6 +135,14 @@ export function AdminPackagesPage() {
                       <StatusBadge status={pkg.active ? 'active' : 'inactive'} />
                     </td>
                     <td className="px-5 py-3.5 text-right space-x-2 whitespace-nowrap">
+                      {pkg.active && (
+                        <Link
+                          to={`/packages/${pkg._id}`}
+                          className="inline-block rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:border-teal-300 hover:text-teal-700 transition-colors"
+                        >
+                          View
+                        </Link>
+                      )}
                       <Link
                         to={`/admin/packages/${pkg._id}/edit`}
                         className="inline-block rounded-xl border border-teal-200 bg-teal-50/70 px-3 py-1.5 text-xs font-bold text-teal-700 hover:bg-teal-100 transition-colors"
